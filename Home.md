@@ -17,7 +17,7 @@ There will be a few high-level components that correspond to the different Fine 
 2. `<FineUploaderS3 />`
 3. `<FineUploaderAzure />`
 
-These will all be "basic" versions of each endpoint-type-specific build. All [options](http://docs.fineuploader.com/branch/master/api/options.html) must be passed a a single `options` parameter to the appropriate endpoint-type component:
+These will all be "basic" versions of each endpoint-type-specific build.
 
 ```javascript
 const options = {
@@ -30,6 +30,39 @@ render() {
    return (
       <FineUploaderTraditional options={ options } />
    )
+}
+```
+
+### Handling the existing Fine Uploader API
+
+The existing options, methods, and callbacks documented on docs.fineuploader.com will be respected. Options should be passed to one of the three high-level components via an `options` property. "Basic" options are the only supported options - Fine Uploader UI-specific options are ignored. Callbacks can be supplied a `callbacks` property. The API methods will be made available via a `methods` property on the high-level component instance. For example:
+
+```javascript
+import FineUploaderTraditional from 'react-fine-uploader'
+import React from 'react'
+
+export default class MyUploaderWithUi extends React.Component {
+   const options = {
+      request: {
+         endpoint: '/my/uploads/'
+      }
+   }
+
+   const callbacks = {
+      onSubmit: (id, name) => {
+         const blob = this.refs.uploader.methods.getFile(id)
+         // validate the file ...
+      }
+   }
+
+   render() {
+      return (
+         <FineUploaderTraditional callbacks={ callbacks } 
+                                  options={ options } 
+                                  ref='uploader'
+         />
+      )
+   }
 }
 ```
 
