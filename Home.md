@@ -19,19 +19,6 @@ There will be a few high-level components that correspond to the different Fine 
 
 These will all be "basic" versions of each endpoint-type-specific build.
 
-```javascript
-const options = {
-   request: {
-      endpoint: '/my/uploads/'
-   }
-}
-
-render() {
-   return (
-      <FineUploaderTraditional options={ options } />
-   )
-}
-```
 
 ### Handling the existing Fine Uploader API
 
