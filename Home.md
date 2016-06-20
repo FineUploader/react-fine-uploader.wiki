@@ -56,4 +56,30 @@ export default class MyUploaderWithUi extends React.Component {
 
 ### Focused UI-specific components
 
-TODO
+#### file-input
+
+#### progress-bar
+
+#### filename
+
+#### delete-button
+
+#### cancel-button
+
+#### retry-button
+
+#### pause-button
+
+#### resume-button
+
+#### edit-filename-button
+
+#### upload-status
+
+#### drop-zone
+
+#### thumbnail
+
+#### uploading-spinner
+
+#### file-size
