@@ -13,7 +13,7 @@ React Fine Uploader will be designed with the following goals/rules in mind:
 
 There will be a few high-level components that correspond to the different Fine Uploader build types distributed via npm. For example:
 
-1. `<FineUploaderTraditional />
+1. `<FineUploaderTraditional />`
 2. `<FineUploaderS3 />`
 3. `<FineUploaderAzure />`
 
